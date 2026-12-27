@@ -41,3 +41,14 @@ python -m http.server 8000
 ```
 
 Then open `http://localhost:8000/`.
+
+
+## Firestore migration phase (manual, explicit)
+- Sign in with the authorized tutor account.
+- Open Settings and export a JSON backup first.
+- Choose **Upload local data to Firestore** to write the current browser workspace to `users/{uid}/workspace/main`.
+- This upload is explicit; no student data is uploaded automatically.
+- Confirm the document appears in Firestore before using another device.
+- **Load data from Firestore** replaces the current browser's local workspace only after confirmation.
+- The Firestore rules in `firestore.rules` restrict each user's `/users/{uid}/...` documents to that authenticated UID.
+- This phase stores the workspace as one Firestore document. Keep the payload below Firestore's 1 MiB document limit; for larger workspaces, move students/assessments into separate documents.
