@@ -1,38 +1,43 @@
-# TutorDesk AI — GitHub Pages MVP
+# TutorDesk AI — Firebase-connected MVP
 
-A responsive static web app for tutor workflows: student profiles, test recording, topic-level performance, evidence-based rule insights, and printable progress reports.
+TutorDesk AI is a static HTML/CSS/JavaScript tutor workspace with Firebase Authentication added. The existing student-management workflows remain in place and continue to use browser `localStorage` until the separate Firestore migration phase is implemented.
 
-## Publish on GitHub Pages
-1. Download and unzip this project.
-2. Create a GitHub repository (for example `tutordesk-ai`).
-3. Upload the **contents** of this folder to the repository root. `index.html` must be at the root, not inside another nested folder.
-4. Commit to the `main` branch.
-5. Open **Settings → Pages**.
-6. Under Build and deployment, select **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-7. Wait for deployment. URL: `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+## Current capabilities
+- Firebase Email/Password sign-in and sign-out
+- Password-reset email flow
+- No public sign-up form; accounts are created by an administrator in Firebase Authentication
+- Existing dashboard, student profiles, assessments, topic-level performance, rule-based insights, reports, and JSON backup/restore
+- Existing localStorage data is not automatically uploaded or modified by the authentication integration
 
-## Included
-- Dashboard and overview metrics
-- Add/edit/delete/search students
-- Record tests with validation
-- Topic-level performance averages and weak-topic identification
-- Assessment history
-- Rule-based teaching insights (not live Gemini)
-- Printable student reports (Print → Save as PDF)
-- Workspace settings
-- JSON backup export and restore
-- Responsive layout
-- Browser localStorage persistence
+## Firebase project
+The web app is configured for Firebase project `neural-chat-b7efe`. The Firebase web config is in `firebase-config.js`. Firebase web API keys are project identifiers, not service-account secrets; protect data through Authentication, Firestore Security Rules, and App Check. Never commit service-account JSON, private keys, or privileged server credentials.
 
-## Important limitations
-This is a functional **static frontend MVP**. Data stays in localStorage in the current browser and is not synced to other devices. There is no authentication, hosted database, multi-user access, or live Gemini API integration. Do not store sensitive/confidential student data in this prototype. Export JSON backups regularly.
+## Firebase setup required
+1. In Firebase Authentication, enable Email/Password sign-in.
+2. Create the tutor account under Authentication → Users → Add user.
+3. In Firebase Authentication → Settings → Authorized domains, confirm `adi645938-max.github.io` is authorized. Add the exact GitHub Pages hostname if it is missing.
+4. Deploy this folder to the repository root on GitHub Pages.
 
-For a production SaaS, add Supabase Auth + PostgreSQL + Row Level Security and call Gemini through a secure server-side endpoint. Never put a private API key in `app.js` or a public GitHub repository. Implement appropriate consent, data retention, and deletion controls before handling children's educational data.
+## Current data and security status
+- Login is enforced before the existing application JavaScript loads.
+- Student records still reside in the current browser's localStorage. They are not yet stored in Firestore or synced between devices.
+- Firestore integration and data migration are deliberately not enabled in this phase. Export a JSON backup from the existing browser before any future migration.
+- The Firestore rules currently described in the project setup protect `/users/{uid}` paths. The next phase must implement Firestore reads/writes under the authenticated user's UID and test those rules before enabling cloud persistence.
+- Do not treat hiding the frontend as authorization. All cloud data access must be enforced by Firebase Security Rules.
+- Do not send children's educational records to Gemini until data handling, consent, access controls, and evidence-grounding are implemented and reviewed.
 
 ## Files
-- `index.html` — GitHub Pages entry point
-- `styles.css` — responsive UI
-- `app.js` — app logic and local storage
-- `assets/favicon.svg` — app icon
+- `index.html` — app shell and auth entry point
+- `styles.css` — application and login styling
+- `app.js` — existing localStorage-based application logic
+- `firebase-config.js` — Firebase web configuration
+- `firebase-auth.js` — Firebase Authentication integration
 
-Local preview: run `python -m http.server 8000` in this folder and open `http://localhost:8000`.
+## Local preview
+Serve the folder over HTTP (ES modules do not work reliably from `file://`):
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.

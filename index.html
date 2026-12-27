@@ -1,1 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TutorDesk AI</title><link rel="stylesheet" href="styles.css"></head><body><aside><h2>◈ TutorDesk AI</h2><p>STUDENT INTELLIGENCE</p><nav><button data-page="dashboard">Dashboard</button><button data-page="students">Students</button><button data-page="tests">Assessments</button><button data-page="insights">AI Insights</button><button data-page="reports">Reports</button><button data-page="settings">Settings</button></nav><button id="export">Export backup</button></aside><main><header><button id="menu">☰</button><span>Workspace / <b id="pageTitle">Dashboard</b></span><small>● Prototype mode</small></header><div id="app"></div><footer>TutorDesk AI · Student performance intelligence</footer></main><dialog id="dlg"><div id="dialogBody"></div></dialog><div id="toast"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <title>TutorDesk AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-root" aria-live="polite"></div>
+  <div id="workspace" hidden>
+    <aside>
+      <h2>◈ TutorDesk AI</h2>
+      <p>STUDENT INTELLIGENCE</p>
+      <nav>
+        <button data-page="dashboard">Dashboard</button>
+        <button data-page="students">Students</button>
+        <button data-page="tests">Assessments</button>
+        <button data-page="insights">AI Insights</button>
+        <button data-page="reports">Reports</button>
+        <button data-page="settings">Settings</button>
+      </nav>
+      <button id="export">Export backup</button>
+    </aside>
+    <main>
+      <header>
+        <button id="menu">☰</button>
+        <span>Workspace / <b id="pageTitle">Dashboard</b></span>
+        <small>● Firebase authenticated</small>
+      </header>
+      <div id="app"></div>
+      <footer>TutorDesk AI · Student performance intelligence</footer>
+    </main>
+    <dialog id="dlg"><div id="dialogBody"></div></dialog>
+    <div id="toast"></div>
+  </div>
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>
